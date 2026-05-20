@@ -1,0 +1,85 @@
+---
+/**
+ * BookingIframe — YCLIENTS-виджет онлайн-записи.
+ * Источник: docs/DESIGN.md §Component patterns → BookingIframe, issue #99
+ *
+ * URL приходит через PUBLIC_BOOKING_IFRAME_URL (см. .env.example).
+ * Если переменная не задана — показываем заглушку «Скоро» вместо iframe.
+ */
+interface Props {
+  eyebrow?: string;
+  headline?: string;
+  description?: string;
+  minHeightDesktop?: number;
+}
+
+const {
+  eyebrow = 'ЗАПИСЬ',
+  headline = 'Запишитесь онлайн за 30 секунд',
+  description = 'Свободные слоты на сегодня и неделю вперёд. Подтверждение придёт в WhatsApp или Telegram.',
+  minHeightDesktop = 760,
+} = Astro.props as Props;
+
+const iframeUrl = import.meta.env.PUBLIC_BOOKING_IFRAME_URL;
+const isConfigured =
+  typeof iframeUrl === 'string' && iframeUrl.length > 0;
+---
+
+<section
+  class="bg-surface-deep py-20 md:py-28"
+  aria-labelledby="booking-heading"
+>
+  <div class="mx-auto w-full max-w-[1280px] px-6 md:px-10 lg:px-16">
+    <p
+      class="font-sans text-[12px] uppercase tracking-[0.02em] font-medium text-accent-terracotta"
+    >
+      {eyebrow}
+    </p>
+    <h2
+      id="booking-heading"
+      class="font-serif font-medium tracking-[-0.005em] text-text-on-deep mt-4 text-[clamp(1.75rem,2.5vw+1rem,2.25rem)] leading-[1.15]"
+    >
+      {headline}
+    </h2>
+    <p
+      class="font-sans text-[16px] leading-[1.6] tracking-[-0.005em] text-text-on-deep-muted mt-4 max-w-[640px]"
+    >
+      {description}
+    </p>
+
+    <div
+      class="mt-10 mx-auto max-w-[760px] rounded-3xl bg-surface p-2 shadow-[0_24px_48px_-12px_rgba(43,34,26,0.4),0_8px_16px_-4px_rgba(43,34,26,0.2)]"
+    >
+      {
+        isConfigured ? (
+          <iframe
+            src={iframeUrl}
+            title="Онлайн-запись в салон Air Nails"
+            aria-label="Виджет онлайн-записи YCLIENTS"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="block w-full rounded-2xl border-0"
+            style={`min-height: ${minHeightDesktop}px;`}
+            allow="payment; clipboard-read; clipboard-write"
+          />
+        ) : (
+          <div
+            class="flex min-h-[400px] flex-col items-center justify-center rounded-2xl bg-surface-elevated px-6 py-12 text-center"
+            role="status"
+            aria-live="polite"
+          >
+            <p class="font-serif text-[28px] leading-[1.2] tracking-[-0.005em] text-text-primary">
+              Виджет скоро появится
+            </p>
+            <p class="mt-4 max-w-[400px] font-sans text-[15px] leading-[1.55] text-text-secondary">
+              Настраиваем интеграцию с YCLIENTS. А пока вы можете написать в WhatsApp или позвонить — мы быстро отвечаем.
+            </p>
+            <p class="mt-6 font-sans text-[14px] text-text-muted">
+              Установите переменную <code class="rounded bg-surface-warm px-1.5 py-0.5">PUBLIC_BOOKING_IFRAME_URL</code> в окружении.
+            </p>
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
