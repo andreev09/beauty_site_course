@@ -1,0 +1,307 @@
+---
+/**
+ * ServicesGrid — табы 4 категорий + сетка featured-услуг.
+ * Источник: docs/DESIGN.md §Component patterns → ServicesGrid, issue #2
+ *
+ * Данные пока захардкожены — заменяются на getCollection('services') когда
+ * будет готов issue #68 (Content Collections schemas). Маркер: TODO(#68).
+ */
+type Category = 'manicure' | 'pedicure' | 'lashes' | 'brows';
+
+interface Service {
+  slug: string;
+  title: string;
+  description: string;
+  priceFrom: number;
+  durationMin: number;
+}
+
+const categories: { id: Category; label: string }[] = [
+  { id: 'manicure', label: 'Маникюр' },
+  { id: 'pedicure', label: 'Педикюр' },
+  { id: 'lashes', label: 'Ресницы' },
+  { id: 'brows', label: 'Брови' },
+];
+
+// TODO(#68): заменить на getCollection('services', ({ data }) => data.featured)
+const services: Record<Category, Service[]> = {
+  manicure: [
+    {
+      slug: 'manikyur-classic',
+      title: 'Классический маникюр',
+      description: 'Обрезной маникюр с покрытием гель-лак Luxio',
+      priceFrom: 1800,
+      durationMin: 60,
+    },
+    {
+      slug: 'manikyur-apparatny',
+      title: 'Аппаратный маникюр',
+      description: 'Бережная обработка кутикулы, без воды и обрезки',
+      priceFrom: 2200,
+      durationMin: 75,
+    },
+    {
+      slug: 'manikyur-yaponskiy',
+      title: 'Японский маникюр',
+      description: 'Уход для ослабленных ногтей, с пастой P-Shine',
+      priceFrom: 2500,
+      durationMin: 90,
+    },
+  ],
+  pedicure: [
+    {
+      slug: 'pedikyur-classic',
+      title: 'Классический педикюр',
+      description: 'С обработкой пяток и покрытием',
+      priceFrom: 2800,
+      durationMin: 90,
+    },
+    {
+      slug: 'pedikyur-apparatny',
+      title: 'Аппаратный педикюр',
+      description: 'Без воды, идеально подходит для диабетиков',
+      priceFrom: 3200,
+      durationMin: 90,
+    },
+    {
+      slug: 'pedikyur-spa',
+      title: 'SPA-педикюр',
+      description: 'Расслабляющий уход с массажем и маской',
+      priceFrom: 3800,
+      durationMin: 120,
+    },
+  ],
+  lashes: [
+    {
+      slug: 'resnicy-klassika',
+      title: 'Классическое наращивание',
+      description: 'Натуральный объём, ресница к ресничке',
+      priceFrom: 2400,
+      durationMin: 120,
+    },
+    {
+      slug: 'resnicy-2d',
+      title: '2D-наращивание',
+      description: 'Лёгкий объём, по 2 ресницы на каждую',
+      priceFrom: 2800,
+      durationMin: 150,
+    },
+    {
+      slug: 'resnicy-laminirovanie',
+      title: 'Ламинирование',
+      description: 'Изгиб, питание и окрашивание ресниц',
+      priceFrom: 2200,
+      durationMin: 60,
+    },
+  ],
+  brows: [
+    {
+      slug: 'brovi-korrektsiya',
+      title: 'Коррекция и окрашивание',
+      description: 'Форма + краска или хна на выбор',
+      priceFrom: 1500,
+      durationMin: 45,
+    },
+    {
+      slug: 'brovi-laminirovanie',
+      title: 'Ламинирование бровей',
+      description: 'Долговременная укладка с окрашиванием',
+      priceFrom: 2000,
+      durationMin: 60,
+    },
+    {
+      slug: 'brovi-arhitektura',
+      title: 'Архитектура бровей',
+      description: 'Расчёт идеальной формы + воск + окрашивание',
+      priceFrom: 2400,
+      durationMin: 75,
+    },
+  ],
+};
+
+const formatPrice = (n: number) => `от ${n.toLocaleString('ru-RU')} ₽`;
+const formatDuration = (min: number) => `${min} мин`;
+---
+
+<section
+  id="services"
+  class="bg-background py-20 md:py-28"
+  aria-labelledby="services-heading"
+>
+  <div class="mx-auto w-full max-w-[1280px] px-6 md:px-10 lg:px-16">
+    <p
+      class="font-sans text-[12px] uppercase tracking-[0.02em] font-medium text-text-secondary"
+    >
+      Услуги
+    </p>
+    <h2
+      id="services-heading"
+      class="font-serif font-medium tracking-[-0.005em] text-text-primary mt-4 text-[clamp(1.75rem,2.5vw+1rem,2.25rem)] leading-[1.15]"
+    >
+      Маникюр, педикюр, ресницы и брови
+    </h2>
+    <p
+      class="font-sans text-[16px] leading-[1.6] tracking-[-0.005em] text-text-secondary mt-4 max-w-[640px]"
+    >
+      Тёплая атмосфера, материалы Luxio и E.Mi, стерилизация в сухожаровом шкафу. Прозрачный прайс без «по запросу».
+    </p>
+
+    {/* Табы — accessible tablist */}
+    <div
+      role="tablist"
+      aria-label="Категории услуг"
+      class="mt-10 flex gap-2 overflow-x-auto -mx-2 px-2 pb-2 scrollbar-thin"
+      data-services-tabs
+    >
+      {categories.map((cat, idx) => (
+        <button
+          type="button"
+          role="tab"
+          id={`tab-${cat.id}`}
+          aria-controls={`panel-${cat.id}`}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          tabindex={idx === 0 ? 0 : -1}
+          data-category={cat.id}
+          class:list={[
+            'shrink-0 inline-flex h-11 items-center justify-center rounded-full px-5 text-[14px] font-semibold transition-all duration-200 ease-out border',
+            idx === 0
+              ? 'bg-text-primary text-text-on-deep border-text-primary'
+              : 'bg-transparent text-text-secondary border-border hover:text-text-primary hover:border-border-strong',
+          ]}
+        >
+          {cat.label}
+        </button>
+      ))}
+    </div>
+
+    {/* Панели */}
+    <div class="mt-10">
+      {categories.map((cat, idx) => (
+        <div
+          role="tabpanel"
+          id={`panel-${cat.id}`}
+          aria-labelledby={`tab-${cat.id}`}
+          hidden={idx !== 0}
+          data-panel={cat.id}
+        >
+          {services[cat.id].length === 0 ? (
+            <p class="font-sans text-[16px] text-text-secondary">Скоро.</p>
+          ) : (
+            <ul
+              class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+              role="list"
+            >
+              {services[cat.id].map((svc) => (
+                <li class="group">
+                  <a
+                    href={`/uslugi/${svc.slug}/`}
+                    class="flex h-full flex-col overflow-hidden rounded-2xl bg-surface border border-border transition-all duration-200 ease-out hover:border-border-strong shadow-[0_1px_2px_rgba(43,34,26,0.04),0_4px_12px_rgba(43,34,26,0.06)]"
+                  >
+                    {/* Фото-плейсхолдер (warm gradient) — заменяется на Image после issue с фотосетом */}
+                    <div
+                      class="aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-surface-warm via-accent-rose-soft/40 to-surface-elevated"
+                      aria-hidden="true"
+                    >
+                      <div
+                        class="h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                      ></div>
+                    </div>
+
+                    <div class="flex flex-1 flex-col p-6">
+                      <h3
+                        class="font-sans text-[22px] leading-[1.3] tracking-[-0.01em] font-semibold text-text-primary"
+                      >
+                        {svc.title}
+                      </h3>
+                      <p
+                        class="mt-2 font-sans text-[14px] leading-[1.55] text-text-secondary"
+                      >
+                        {svc.description}
+                      </p>
+                      <div
+                        class="mt-auto pt-6 flex items-baseline justify-between gap-3"
+                      >
+                        <span
+                          class="font-sans text-[14px] font-medium text-text-primary"
+                        >
+                          {formatPrice(svc.priceFrom)}
+                        </span>
+                        <span
+                          class="font-sans text-[14px] text-text-secondary"
+                        >
+                          {formatDuration(svc.durationMin)}
+                        </span>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-10 flex justify-center">
+      <a
+        href="/uslugi/"
+        class="inline-flex h-11 items-center justify-center rounded-full border border-border-strong bg-transparent px-6 text-[14px] font-semibold text-text-primary transition-all duration-200 ease-out hover:bg-surface active:scale-[0.97]"
+      >
+        Все услуги
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>(
+    '[data-services-tabs] [role="tab"]'
+  );
+  const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
+
+  const activate = (target: HTMLButtonElement) => {
+    const cat = target.dataset.category;
+    tabs.forEach((t) => {
+      const selected = t === target;
+      t.setAttribute('aria-selected', selected ? 'true' : 'false');
+      t.setAttribute('tabindex', selected ? '0' : '-1');
+      if (selected) {
+        t.classList.add('bg-text-primary', 'text-text-on-deep', 'border-text-primary');
+        t.classList.remove('bg-transparent', 'text-text-secondary', 'border-border');
+      } else {
+        t.classList.remove('bg-text-primary', 'text-text-on-deep', 'border-text-primary');
+        t.classList.add('bg-transparent', 'text-text-secondary', 'border-border');
+      }
+    });
+    panels.forEach((p) => {
+      p.hidden = p.dataset.panel !== cat;
+    });
+  };
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activate(tab));
+    tab.addEventListener('keydown', (e) => {
+      const list = Array.from(tabs);
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        const next = list[(idx + 1) % list.length];
+        next?.focus();
+        if (next) activate(next);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const prev = list[(idx - 1 + list.length) % list.length];
+        prev?.focus();
+        if (prev) activate(prev);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        list[0]?.focus();
+        if (list[0]) activate(list[0]);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        const last = list[list.length - 1];
+        last?.focus();
+        if (last) activate(last);
+      }
+    });
+  });
+</script>
