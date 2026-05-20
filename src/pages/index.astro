@@ -1,0 +1,36 @@
+---
+import '../styles/global.css';
+import Hero from '../components/sections/Hero.astro';
+---
+
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Air Nails — салон маникюра, ресниц и бровей на Покровке</title>
+    <meta
+      name="description"
+      content="Маникюр, педикюр, ресницы и брови в спокойной атмосфере. Запись онлайн через YCLIENTS за 30 секунд. Покровка, Москва."
+    />
+  </head>
+  <body class="bg-background text-text-primary font-sans">
+    <Hero />
+    <section
+      id="services"
+      class="mx-auto max-w-[1280px] px-6 md:px-10 lg:px-16 py-20"
+    >
+      <p class="font-sans text-[12px] uppercase tracking-[0.02em] font-medium text-text-secondary">
+        Услуги
+      </p>
+      <h2 class="font-serif text-[36px] leading-[1.15] tracking-[-0.005em] font-medium mt-4 text-text-primary">
+        Здесь будет блок услуг
+      </h2>
+      <p class="font-sans text-[16px] leading-[1.6] text-text-secondary mt-4">
+        Подключается в issue #2 (feat/2-services-grid).
+      </p>
+    </section>
+  </body>
+</html>
