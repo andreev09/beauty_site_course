@@ -208,7 +208,7 @@ const services = defineCollection({
       currency: z.enum(['RUB', 'EUR', 'USD']),
     }),
     duration: z.number(),              // минуты
-    category: z.enum(['manicure', 'pedicure', 'hair', 'face', 'brows']),
+    category: z.enum(['manicure', 'pedicure', 'lashes', 'brows', 'hair', 'face']),
     cover: image(),
     gallery: z.array(image()).optional(),
     featured: z.boolean().default(false),
