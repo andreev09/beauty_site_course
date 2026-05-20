@@ -1,17 +1,28 @@
 ---
-
+import '../styles/global.css';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Air Nails — салон маникюра, ресниц и бровей</title>
+  </head>
+  <body class="bg-background text-text-primary font-sans">
+    <main class="mx-auto max-w-[1280px] px-6 py-20">
+      <p class="font-sans text-[12px] uppercase tracking-[0.02em] font-medium text-text-secondary">
+        Air Nails — дизайн-токены
+      </p>
+      <h1 class="font-serif text-[64px] leading-[1.08] tracking-[-0.01em] font-medium mt-6">
+        Тёплый минимализм
+      </h1>
+      <p class="font-sans text-[20px] leading-[1.5] tracking-[-0.005em] text-text-secondary mt-4 max-w-[640px]">
+        Базовая страница для верификации палитры, типографики и spacing-токенов.
+        Компоненты Hero / Services / Booking подключаются в следующих issue.
+      </p>
+    </main>
+  </body>
 </html>
