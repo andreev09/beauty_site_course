@@ -1,0 +1,61 @@
+name: "Task — Техническая задача"
+description: "Рефакторинг, инфраструктура, тесты, документация"
+title: "[task] "
+labels: ["chore", "needs-triage"]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: "Тип задачи"
+      options:
+        - "refactor — рефакторинг"
+        - "infra — инфраструктура"
+        - "ci/cd — pipelines"
+        - "test — тесты"
+        - "chore — зависимости, конфиги"
+        - "docs — документация"
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: "Контекст"
+    validations:
+      required: true
+
+  - type: textarea
+    id: requirements
+    attributes:
+      label: "Требования"
+      value: |
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Критерии приёмки"
+      value: |
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: technical
+    attributes:
+      label: "Технические детали"
+
+  - type: dropdown
+    id: size
+    attributes:
+      label: "Оценка размера"
+      options:
+        - "XS (< 1 часа)"
+        - "S (1-4 часа)"
+        - "M (1-3 дня)"
+        - "L (3-5 дней)"
+        - "XL (> недели — декомпозиция)"
+    validations:
+      required: true

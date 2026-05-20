@@ -1,0 +1,24 @@
+name: PR Size Check
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  size:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Warn if PR is large
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const total = pr.additions + pr.deletions;
+            if (total > 400) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.number,
+                body: `⚠️ PR содержит **${total}** изменённых строк (> 400). Рекомендуется разбить на несколько PR — крупные PR замедляют review и увеличивают риск регрессий.`
+              });
+            }

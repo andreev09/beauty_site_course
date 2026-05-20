@@ -1,0 +1,41 @@
+name: "Tech Debt — Технический долг"
+description: "Накопленные проблемы, требующие рефакторинга"
+title: "[tech-debt] "
+labels: ["tech-debt", "needs-triage"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: "Что именно"
+      description: "Где сидит долг, какие модули/функции затронуты"
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: "Почему это проблема"
+      description: "Симптомы: замедляет, ломает, дублирует, мешает изменениям"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: risk
+    attributes:
+      label: "Риск бездействия"
+      options:
+        - "blocking — скоро начнёт ломать фичи"
+        - "degrading — замедляет команду"
+        - "latent — накапливается, пока терпимо"
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: "Предлагаемое решение"
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Зависимости / связанные issues"

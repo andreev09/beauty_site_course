@@ -1,0 +1,88 @@
+name: "Feature — Новая функциональность"
+description: "Запрос на добавление новой функции или возможности"
+title: "[feature] "
+labels: ["feature", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Новая функциональность
+        Хорошо специфицированный issue = хороший промпт для AI-агента.
+
+  - type: textarea
+    id: user-story
+    attributes:
+      label: "User Story"
+      description: "Как [роль], я хочу [действие], чтобы [ценность]"
+      placeholder: "Как администратор, я хочу..., чтобы..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: "Контекст"
+      description: "Зачем нужна эта функция? Какую проблему решает? Почему именно сейчас?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "Критерии приёмки (Acceptance Criteria)"
+      description: "Конкретный измеримый чеклист. Каждый пункт = проверяемое условие."
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: "В скоупе / Вне скоупа"
+      value: |
+        **В скоупе:**
+        -
+
+        **Вне скоупа:**
+        -
+
+  - type: textarea
+    id: edge-cases
+    attributes:
+      label: "Edge cases"
+      description: "Что если пустой ввод, оффлайн, гонка, отмена пользователем, etc."
+
+  - type: textarea
+    id: technical
+    attributes:
+      label: "Технические заметки"
+      description: "Затрагиваемые модули, API-контракты, зависимости, предложения по реализации"
+
+  - type: textarea
+    id: mockups
+    attributes:
+      label: "Макеты / Примеры"
+      description: "Скриншоты, ссылки на Figma, примеры API-ответов"
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "Приоритет"
+      options: [critical, high, medium, low]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: size
+    attributes:
+      label: "Оценка размера"
+      options:
+        - "XS (< 1 часа)"
+        - "S (1-4 часа)"
+        - "M (1-3 дня)"
+        - "L (3-5 дней)"
+        - "XL (> недели — обязательная декомпозиция на sub-issues)"
+    validations:
+      required: true
