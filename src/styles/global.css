@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+
+/* Fonts — see docs/DESIGN.md §Typography */
+@import '@fontsource-variable/manrope/index.css';
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/500-italic.css';
+
+/*
+ * Design tokens — single source of truth: docs/DESIGN.md
+ * Tailwind v4 reads CSS custom properties under @theme as utility classes.
+ */
+@theme {
+  /* Surfaces */
+  --color-background: #f7f4ee;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #faf6f0;
+  --color-surface-warm: #ede7dc;
+  --color-surface-deep: #2b221a;
+  --color-surface-deep-soft: #3a2f25;
+
+  /* Text */
+  --color-text-primary: rgba(43, 34, 26, 0.92);
+  --color-text-secondary: rgba(43, 34, 26, 0.62);
+  --color-text-muted: rgba(43, 34, 26, 0.45);
+  --color-text-on-deep: #f7f4ee;
+  --color-text-on-deep-muted: rgba(247, 244, 238, 0.7);
+  --color-text-on-accent: #ffffff;
+
+  /* Accents — see DESIGN.md §Color tokens */
+  --color-accent-rose: #b57670;
+  --color-accent-rose-deep: #9a5f5a;
+  --color-accent-rose-soft: #e8d2ce;
+  --color-accent-sage: #7e907d;
+  --color-accent-sage-soft: #d9e0d6;
+  --color-accent-terracotta: #a0563a;
+
+  /* Borders */
+  --color-border: #e5ddd2;
+  --color-border-soft: #efe9df;
+  --color-border-strong: #c9bda8;
+
+  /* Semantic */
+  --color-state-error: #b23a2d;
+  --color-state-success: #5e7a5a;
+
+  /* Typography families */
+  --font-sans:
+    'Manrope Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif:
+    'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+  --radius-full: 9999px;
+
+  /* Motion — see DESIGN.md §Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Base */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  letter-spacing: -0.005em;
+}
+
+/* Universal focus ring — DESIGN.md §Accessibility */
+*:focus-visible {
+  outline: 2px solid var(--color-accent-rose-deep);
+  outline-offset: 2px;
+}
+
+/* Respect prefers-reduced-motion globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

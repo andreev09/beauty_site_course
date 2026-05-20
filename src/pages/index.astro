@@ -1,0 +1,24 @@
+---
+import '../styles/global.css';
+import Hero from '../components/sections/Hero.astro';
+import ServicesGrid from '../components/sections/ServicesGrid.astro';
+---
+
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Air Nails — салон маникюра, ресниц и бровей на Покровке</title>
+    <meta
+      name="description"
+      content="Маникюр, педикюр, ресницы и брови в спокойной атмосфере. Запись онлайн через YCLIENTS за 30 секунд. Покровка, Москва."
+    />
+  </head>
+  <body class="bg-background text-text-primary font-sans">
+    <Hero />
+    <ServicesGrid />
+  </body>
+</html>
