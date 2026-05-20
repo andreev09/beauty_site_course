@@ -1,0 +1,133 @@
+---
+/**
+ * Hero — главный конверсионный экран.
+ * Источник: docs/DESIGN.md §Component patterns → Hero, issue #1
+ *
+ * Заметки:
+ * — Изображение пока не подключено (astro:assets дойдёт в issue с фото-сетом).
+ *   Используется fallback: warm gradient surface-warm → surface-deep, как и
+ *   разрешено в edge-case issue #1 «Отсутствие фото: fallback на сплошной цвет».
+ * — Sticky CTA — vanilla-JS IntersectionObserver на самом hero, появляется
+ *   на mobile (<768px) после прокрутки за пределы hero.
+ */
+interface Props {
+  eyebrow?: string;
+  headline?: string;
+  subtitle?: string;
+  priceFrom?: string;
+  primaryCta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
+}
+
+const {
+  eyebrow = 'AIR NAILS · ПОКРОВКА, МОСКВА',
+  headline = 'Маникюр, ресницы и брови без суеты',
+  subtitle = 'Запись от 30 секунд через виджет YCLIENTS. Стерилизация в сухожаровом шкафу, одноразовые пилки, материалы Luxio и E.Mi.',
+  priceFrom = 'от 1 800 ₽',
+  primaryCta = { label: 'Записаться онлайн', href: '/zapis/' },
+  secondaryCta = { label: 'Посмотреть услуги', href: '#services' },
+} = Astro.props as Props;
+---
+
+<section
+  id="hero"
+  class="relative isolate min-h-[70vh] md:min-h-[80vh] w-full overflow-hidden bg-gradient-to-br from-surface-warm via-background to-surface-warm flex items-end"
+  aria-labelledby="hero-headline"
+>
+  {/* Warm fallback gradient (заменится на <Image /> в issue с фотосетом) */}
+  <div
+    class="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-tr from-surface-deep/15 via-transparent to-accent-rose-soft/20"
+    aria-hidden="true"
+  ></div>
+
+  <div class="mx-auto w-full max-w-[1280px] px-6 md:px-10 lg:px-16 py-16 md:py-24">
+    <div class="max-w-[720px]">
+      <p
+        class="font-sans text-[12px] uppercase tracking-[0.02em] font-medium text-text-secondary"
+      >
+        {eyebrow}
+      </p>
+
+      <h1
+        id="hero-headline"
+        class="font-serif font-medium tracking-[-0.01em] text-text-primary mt-4 text-[clamp(2.5rem,5vw+1rem,4rem)] leading-[1.08]"
+      >
+        {headline}
+      </h1>
+
+      <p
+        class="font-sans text-[clamp(1rem,0.5vw+0.9rem,1.25rem)] leading-[1.5] tracking-[-0.005em] text-text-secondary mt-6 max-w-[600px]"
+      >
+        {subtitle}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <span
+          class="inline-flex items-center rounded-full bg-surface px-4 py-2 text-[14px] font-medium text-text-primary border border-border"
+        >
+          <span class="text-text-secondary mr-2">Маникюр</span>
+          <span class="font-semibold">{priceFrom}</span>
+        </span>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href={primaryCta.href}
+          class="inline-flex h-12 items-center justify-center rounded-full bg-accent-rose px-7 text-[15px] font-semibold text-text-on-accent transition-all duration-200 ease-out hover:bg-accent-rose-deep active:scale-[0.97]"
+        >
+          {primaryCta.label}
+        </a>
+        <a
+          href={secondaryCta.href}
+          class="inline-flex h-12 items-center justify-center rounded-full border border-border-strong bg-transparent px-7 text-[15px] font-semibold text-text-primary transition-all duration-200 ease-out hover:bg-surface active:scale-[0.97]"
+        >
+          {secondaryCta.label}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* Sticky mobile CTA — появляется после прокрутки hero, только <768px */}
+<a
+  id="sticky-cta"
+  href={primaryCta.href}
+  class="fixed bottom-4 inset-x-4 z-50 md:hidden h-14 items-center justify-center rounded-full bg-accent-rose text-text-on-accent font-semibold text-[15px] shadow-[0_8px_24px_rgba(43,34,26,0.18),0_2px_6px_rgba(43,34,26,0.12)] opacity-0 pointer-events-none translate-y-2 transition-all duration-200 ease-out hidden md:!hidden"
+  data-sticky-cta
+  aria-hidden="true"
+>
+  {primaryCta.label}
+</a>
+
+<script>
+  const stickyCta = document.querySelector<HTMLAnchorElement>('[data-sticky-cta]');
+  const hero = document.getElementById('hero');
+
+  if (stickyCta && hero) {
+    const show = () => {
+      stickyCta.classList.remove('hidden', 'opacity-0', 'pointer-events-none', 'translate-y-2');
+      stickyCta.classList.add('flex', 'opacity-100');
+      stickyCta.setAttribute('aria-hidden', 'false');
+    };
+    const hide = () => {
+      stickyCta.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+      stickyCta.classList.remove('opacity-100');
+      stickyCta.setAttribute('aria-hidden', 'true');
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        // Прячем CTA пока hero видим (isIntersecting=true), показываем когда уехал из вьюпорта
+        if (entry.isIntersecting) {
+          hide();
+        } else {
+          show();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(hero);
+  }
+</script>
