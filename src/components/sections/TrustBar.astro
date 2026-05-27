@@ -1,0 +1,57 @@
+---
+/**
+ * TrustBar — узкая полоса доверия между Hero и ServicesGrid.
+ * Источник: docs/REDESIGN_PLAN.md §2.3, issue #121.
+ *
+ * Назначение: первое доказательство сразу после Hero, разрывает монотонный
+ * cream-поток через bg-surface-warm (ceramic) перед возвратом на cream.
+ */
+interface TrustFact {
+  icon: string;
+  iconClass: string;
+  text: string;
+  desktopOnly?: boolean;
+}
+
+const facts: TrustFact[] = [
+  { icon: '★', iconClass: 'text-accent-terracotta', text: '5.0 на Яндекс · 240 отзывов' },
+  { icon: '✦', iconClass: 'text-accent-sage', text: 'Работаем с 2019 года' },
+  {
+    icon: '◈',
+    iconClass: 'text-accent-sage',
+    text: 'Стерилизация в сухожаровом шкафу',
+    desktopOnly: true,
+  },
+  {
+    icon: '◇',
+    iconClass: 'text-text-secondary',
+    text: 'Материалы Luxio и E.Mi',
+    desktopOnly: true,
+  },
+  { icon: '→', iconClass: 'text-accent-rose', text: 'Онлайн-запись за 30 секунд' },
+];
+---
+
+<section
+  class="bg-surface-warm border-y border-border-soft py-5 md:py-6"
+  aria-label="Преимущества салона"
+>
+  <div class="mx-auto w-full max-w-[1280px] px-6 md:px-10 lg:px-16">
+    <ul
+      class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 md:justify-between md:gap-x-6"
+      role="list"
+    >
+      {facts.map((fact) => (
+        <li
+          class:list={[
+            'items-center gap-2 font-sans text-[13px] leading-none font-medium text-text-primary',
+            fact.desktopOnly ? 'hidden md:inline-flex' : 'inline-flex',
+          ]}
+        >
+          <span class={fact.iconClass} aria-hidden="true">{fact.icon}</span>
+          <span>{fact.text}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
