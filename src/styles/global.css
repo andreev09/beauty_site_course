@@ -6,6 +6,8 @@
 @import '@fontsource/cormorant-garamond/500.css';
 @import '@fontsource/cormorant-garamond/600.css';
 @import '@fontsource/cormorant-garamond/500-italic.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
 
 /*
  * Design tokens — single source of truth: docs/DESIGN.md
@@ -50,6 +52,8 @@
     'Manrope Variable', 'Helvetica Neue', Arial, sans-serif;
   --font-serif:
     'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+  --font-mono:
+    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* Radii */
   --radius-sm: 4px;
@@ -81,6 +85,21 @@ body {
 *:focus-visible {
   outline: 2px solid var(--color-accent-rose-deep);
   outline-offset: 2px;
+}
+
+/* Dark canvas — главная в tech-editorial вайбе.
+ * Тёплая espresso-сетка точек для глубины. */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(247, 244, 238, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: 0 0;
+}
+
+/* Outline / ghost-text — используется для последней строки H1 на dark.
+ * Полупрозрачная заливка имитирует stroke-text без overflow. */
+.text-ghost {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(247, 244, 238, 0.22);
 }
 
 /* Scroll-reveal: применяется ко всем [data-reveal]

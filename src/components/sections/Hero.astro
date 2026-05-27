@@ -1,138 +1,185 @@
 ---
 /**
- * Hero — editorial magazine layout.
- * Источник: docs/REDESIGN_PLAN.md + issue #123, на основе brand DNA docs/DESIGN.md.
+ * Hero — tech-editorial dark layout.
+ * Источник: issue #125, референс https://course-landing-puce.vercel.app
+ * Адаптировано под бьюти-салон: espresso canvas + accent-rose вместо lime.
  *
  * Структура:
- * — Вертикальная eyebrow слева (AIR NAILS · EST. 2019, rotated -90deg на desktop)
- * — N°01 индекс над заголовком (Cormorant italic, eyebrow)
- * — Мега-серифный headline в 4 контролируемых строки
- * — Мини-карточка «Сегодня свободно» справа (placeholder данных)
- * — Subtitle 2/3 ширины
- * — Primary CTA (pill rose) + secondary как текст-ссылка
- * — Sticky mobile CTA (IntersectionObserver) сохранён
+ * — Pill chip сверху с точкой-статусом и метаданными
+ * — Heavy sans H1 в 4 строки, последняя — ghost-text outline
+ * — Pill alert с иконкой sparkles
+ * — Subtitle + 2 CTA
+ * — Bullet trust strip
+ * — Правая панель «// ЧТО У ВАС БУДЕТ» с numbered услугами
+ * — Sticky mobile CTA сохранён
  */
-interface Slot {
-  time: string;
-  href?: string;
+interface DeliveryItem {
+  num: string;
+  title: string;
+  desc: string;
 }
+
 interface Props {
-  indexLabel?: string;
-  verticalLabel?: string;
-  headlineLines?: string[];
+  metaChip?: string;
+  headlineLines?: { text: string; accent?: 'rose' | 'ghost' }[];
+  alert?: string;
   subtitle?: string;
-  todayLabel?: string;
-  todayCount?: string;
-  slots?: Slot[];
   primaryCta?: { label: string; href: string };
   secondaryCta?: { label: string; href: string };
+  trust?: string[];
+  deliveryHeader?: string;
+  deliveryItems?: DeliveryItem[];
 }
 
 const {
-  indexLabel = 'N°01',
-  verticalLabel = 'AIR NAILS · EST. 2019',
-  headlineLines = ['Маникюр,', 'ресницы', 'и брови', 'без суеты'],
-  subtitle = 'Запись от 30 секунд через виджет YCLIENTS. Стерилизация в сухожаровом шкафу, одноразовые пилки, материалы Luxio и E.Mi.',
-  todayLabel = 'Сегодня',
-  todayCount = '3 свободных окна',
-  slots = [
-    { time: '14:00', href: '/zapis/' },
-    { time: '16:30', href: '/zapis/' },
-    { time: '19:00', href: '/zapis/' },
+  metaChip = 'Покровка · Москва · с 2019 года',
+  headlineLines = [
+    { text: 'Маникюр,' },
+    { text: 'ресницы и брови' },
+    { text: 'за 30 секунд', accent: 'rose' },
+    { text: 'через виджет.', accent: 'ghost' },
   ],
-  primaryCta = { label: 'Записаться онлайн', href: '/zapis/' },
-  secondaryCta = { label: 'все услуги', href: '#services' },
+  alert = 'Стерилизация в сухожаровом шкафу · одноразовые пилки',
+  subtitle = 'Маникюр, педикюр, ресницы и брови в одном месте. Без навязчивых дополнительных услуг. Прозрачный прайс без «по запросу».',
+  primaryCta = { label: 'Записаться · от 1 800 ₽', href: '/zapis/' },
+  secondaryCta = { label: 'Все услуги', href: '#services' },
+  trust = [
+    'Стерилизация',
+    'Luxio · E.Mi',
+    '5.0 на Яндекс',
+    '240 отзывов',
+  ],
+  deliveryHeader = '// ЧТО У ВАС БУДЕТ',
+  deliveryItems = [
+    { num: '01', title: 'Маникюр', desc: 'Классика, аппаратный или японский. От 1 800 ₽.' },
+    { num: '02', title: 'Педикюр', desc: 'Классический, аппаратный или SPA. От 2 800 ₽.' },
+    { num: '03', title: 'Ресницы', desc: 'Наращивание 1D/2D или ламинирование. От 2 200 ₽.' },
+    { num: '04', title: 'Брови', desc: 'Коррекция, окрашивание, ламинирование. От 1 500 ₽.' },
+  ],
 } = Astro.props as Props;
 ---
 
 <section
   id="hero"
-  class="relative isolate w-full overflow-hidden bg-background"
+  class="relative isolate w-full overflow-hidden bg-surface-deep bg-dot-grid"
   aria-labelledby="hero-headline"
 >
-  <div
-    class="mx-auto grid w-full max-w-[1440px] grid-cols-12 gap-x-4 md:gap-x-6 px-6 md:px-10 lg:px-16 pt-14 md:pt-20 pb-16 md:pb-24 min-h-[88vh]"
-  >
-    {/* Вертикальный eyebrow — только desktop */}
-    <div class="hidden md:block md:col-span-1 relative">
-      <div
-        class="absolute top-2 left-0 origin-top-left rotate-[-90deg] translate-y-[100vh] md:translate-y-[60vh] whitespace-nowrap font-sans text-[11px] uppercase tracking-[0.2em] font-medium text-text-muted"
-      >
-        {verticalLabel}
-      </div>
-    </div>
-
-    {/* Главный контентный блок: индекс + headline + subtitle + CTA */}
-    <div class="col-span-12 md:col-span-7 lg:col-span-7 flex flex-col justify-start md:justify-center">
+  <div class="mx-auto grid w-full max-w-[1400px] grid-cols-12 gap-x-6 px-6 md:px-10 lg:px-16 pt-14 md:pt-20 pb-16 md:pb-24 min-h-[88vh]">
+    {/* Левая колонка — основной контент */}
+    <div class="col-span-12 lg:col-span-7 flex flex-col justify-center">
+      {/* Pill chip с meta */}
       <p
-        class="font-serif italic text-[clamp(0.95rem,0.4vw+0.85rem,1.125rem)] tracking-[-0.01em] text-text-secondary"
+        class="inline-flex w-fit items-center gap-2 rounded-full border border-text-on-deep/15 bg-surface-deep-soft/40 px-3.5 py-1.5 font-mono text-[12px] tracking-[0.02em] text-text-on-deep-muted"
       >
-        {indexLabel}
+        <span
+          class="inline-block h-2 w-2 rounded-full bg-accent-rose"
+          aria-hidden="true"
+        ></span>
+        {metaChip}
       </p>
 
+      {/* Heavy sans H1 в 4 строки, последняя — ghost outline */}
       <h1
         id="hero-headline"
-        class="font-serif font-medium tracking-[-0.02em] text-text-primary mt-4 md:mt-6 text-[clamp(3rem,7vw+0.5rem,6.5rem)] leading-[0.95]"
+        class="font-sans font-bold tracking-[-0.03em] text-text-on-deep mt-8 text-[clamp(2.75rem,7vw,6rem)] leading-[0.95]"
       >
-        {headlineLines.map((line, i) => (
-          <span class="block">{line}{i === headlineLines.length - 1 && <span class="text-accent-rose">.</span>}</span>
+        {headlineLines.map((line) => (
+          <span
+            class:list={[
+              'block',
+              line.accent === 'rose' && 'text-accent-rose',
+              line.accent === 'ghost' && 'text-ghost',
+            ]}
+          >
+            {line.text}
+          </span>
         ))}
       </h1>
 
+      {/* Pill alert */}
+      <div
+        class="mt-8 inline-flex w-fit items-center gap-3 rounded-2xl border border-text-on-deep/15 bg-surface-deep-soft/40 px-4 py-3"
+      >
+        <span
+          class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-accent-rose/20 text-accent-rose"
+          aria-hidden="true"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+          </svg>
+        </span>
+        <p class="font-sans text-[14px] leading-[1.45] text-text-on-deep">
+          <span class="font-semibold">Безопасно. </span>
+          <span class="text-text-on-deep-muted">{alert}</span>
+        </p>
+      </div>
+
+      {/* Subtitle */}
       <p
-        class="font-sans text-[clamp(1rem,0.4vw+0.9rem,1.125rem)] leading-[1.6] tracking-[-0.005em] text-text-secondary mt-8 md:mt-10 max-w-[480px]"
+        class="font-sans text-[clamp(1rem,0.5vw+0.85rem,1.125rem)] leading-[1.55] tracking-[-0.005em] text-text-on-deep-muted mt-8 max-w-[540px]"
       >
         {subtitle}
       </p>
 
-      <div class="mt-10 md:mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
+      {/* CTA-группа */}
+      <div class="mt-10 flex flex-wrap items-center gap-3">
         <a
           href={primaryCta.href}
-          class="inline-flex h-12 items-center justify-center rounded-full bg-accent-rose px-7 text-[15px] font-semibold text-text-on-accent transition-all duration-200 ease-out hover:bg-accent-rose-deep active:scale-[0.97] shadow-[0_2px_6px_rgba(43,34,26,0.08)]"
+          class="group inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent-rose px-6 text-[15px] font-semibold text-text-on-accent transition-all duration-200 ease-out hover:bg-accent-rose-deep active:scale-[0.97]"
         >
-          {primaryCta.label}
+          <span>{primaryCta.label}</span>
+          <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
         </a>
         <a
           href={secondaryCta.href}
-          class="group relative inline-flex items-center gap-2 font-sans text-[15px] font-medium text-text-primary transition-opacity duration-200 ease-out hover:opacity-70"
+          class="inline-flex h-12 items-center justify-center rounded-xl border border-text-on-deep/20 bg-transparent px-6 text-[15px] font-semibold text-text-on-deep transition-all duration-200 ease-out hover:bg-surface-deep-soft active:scale-[0.97]"
         >
-          <span class="border-b border-border-strong group-hover:border-text-primary transition-colors duration-200">{secondaryCta.label}</span>
-          <span aria-hidden="true" class="transition-transform duration-200 ease-out group-hover:translate-x-1">→</span>
+          {secondaryCta.label}
         </a>
       </div>
+
+      {/* Bullet trust strip */}
+      <ul
+        class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[12px] tracking-[0.02em] text-text-on-deep-muted"
+        role="list"
+      >
+        {trust.map((item) => (
+          <li class="inline-flex items-center gap-2">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-accent-rose" aria-hidden="true"></span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
     </div>
 
-    {/* Мини-карточка «Сегодня свободно» — desktop правая колонка, mobile под headline */}
+    {/* Правая колонка — панель с numbered услугами */}
     <aside
-      class="col-span-12 md:col-span-4 lg:col-start-9 lg:col-span-4 mt-12 md:mt-0 md:flex md:items-start md:justify-end"
-      aria-label="Свободные окна сегодня"
+      class="col-span-12 lg:col-span-5 lg:pl-8 mt-14 lg:mt-0 lg:flex lg:items-center"
+      aria-label="Что входит в каталог услуг"
     >
-      <div
-        class="relative w-full md:max-w-[280px] rounded-3xl bg-surface px-6 py-7 shadow-[0_1px_2px_rgba(43,34,26,0.04),0_8px_24px_rgba(43,34,26,0.06)] border border-border-soft md:mt-12"
-      >
-        <p
-          class="font-sans text-[11px] uppercase tracking-[0.18em] font-medium text-text-muted"
-        >
-          {todayLabel}
-        </p>
-        <p
-          class="font-serif text-[22px] leading-[1.2] tracking-[-0.01em] text-text-primary mt-2"
-        >
-          {todayCount}
-        </p>
-        <div class="mt-4 h-px w-10 bg-border-strong" aria-hidden="true"></div>
-        <ul class="mt-5 space-y-3" role="list">
-          {slots.map((slot) => (
-            <li>
-              <a
-                href={slot.href ?? '/zapis/'}
-                class="group flex items-center justify-between text-text-primary hover:text-accent-rose-deep transition-colors duration-200"
-              >
-                <span class="font-sans text-[15px] font-medium tabular-nums">{slot.time}</span>
+      <div class="w-full">
+        <div class="flex items-center gap-3">
+          <p class="font-mono text-[12px] tracking-[0.02em] text-text-on-deep-muted">{deliveryHeader}</p>
+          <div class="h-px flex-1 bg-text-on-deep/12"></div>
+        </div>
+
+        <ul class="mt-2" role="list">
+          {deliveryItems.map((item) => (
+            <li class="group border-b border-text-on-deep/10 py-5 last:border-b-0">
+              <a href="#services" class="flex items-start gap-5">
+                <span class="font-mono text-[12px] tracking-[0.02em] text-text-on-deep-muted pt-1.5">{item.num}</span>
+                <div class="flex-1">
+                  <h3 class="font-sans text-[17px] font-semibold text-text-on-deep transition-colors duration-200 group-hover:text-accent-rose">
+                    {item.title}
+                  </h3>
+                  <p class="mt-1 font-sans text-[14px] leading-[1.5] text-text-on-deep-muted">
+                    {item.desc}
+                  </p>
+                </div>
                 <span
+                  class="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-accent-rose shadow-[0_0_12px_rgba(181,118,112,0.6)]"
                   aria-hidden="true"
-                  class="text-text-muted group-hover:text-accent-rose-deep transition-all duration-200 group-hover:translate-x-1"
-                >→</span>
+                ></span>
               </a>
             </li>
           ))}
@@ -146,7 +193,7 @@ const {
 <a
   id="sticky-cta"
   href={primaryCta.href}
-  class="fixed bottom-4 inset-x-4 z-50 md:hidden h-14 items-center justify-center rounded-full bg-accent-rose text-text-on-accent font-semibold text-[15px] shadow-[0_8px_24px_rgba(43,34,26,0.18),0_2px_6px_rgba(43,34,26,0.12)] opacity-0 pointer-events-none translate-y-2 transition-all duration-200 ease-out hidden md:!hidden"
+  class="fixed bottom-4 inset-x-4 z-50 md:hidden h-14 items-center justify-center rounded-xl bg-accent-rose text-text-on-accent font-semibold text-[15px] shadow-[0_8px_24px_rgba(0,0,0,0.4),0_2px_6px_rgba(0,0,0,0.2)] opacity-0 pointer-events-none translate-y-2 transition-all duration-200 ease-out hidden md:!hidden"
   data-sticky-cta
   aria-hidden="true"
 >
