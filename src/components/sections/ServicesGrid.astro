@@ -125,26 +125,30 @@ const formatDuration = (min: number) => `${min} мин`;
 
 <section
   id="services"
-  class="bg-background py-20 md:py-28"
+  class="bg-surface-deep bg-dot-grid py-20 md:py-28"
   aria-labelledby="services-heading"
   data-reveal
 >
-  <div class="mx-auto w-full max-w-[1280px] px-6 md:px-10 lg:px-16">
-    <p
-      class="font-sans text-[12px] uppercase tracking-[0.02em] font-medium text-text-secondary"
-    >
-      Услуги
-    </p>
+  <div class="mx-auto w-full max-w-[1400px] px-6 md:px-10 lg:px-16">
+    <div class="flex items-center gap-4">
+      <div class="h-px w-10 bg-accent-rose"></div>
+      <p
+        class="font-mono text-[12px] uppercase tracking-[0.04em] text-text-on-deep-muted"
+      >
+        01 · Услуги
+      </p>
+    </div>
     <h2
       id="services-heading"
-      class="font-serif font-medium tracking-[-0.005em] text-text-primary mt-4 text-[clamp(1.75rem,2.5vw+1rem,2.25rem)] leading-[1.15]"
+      class="font-sans font-bold tracking-[-0.025em] text-text-on-deep mt-6 text-[clamp(2.25rem,4.5vw+0.5rem,3.75rem)] leading-[1.0]"
     >
-      Маникюр, педикюр, ресницы и брови
+      Прозрачный прайс.<br />
+      <span class="text-accent-rose">Без «по запросу».</span>
     </h2>
     <p
-      class="font-sans text-[16px] leading-[1.6] tracking-[-0.005em] text-text-secondary mt-4 max-w-[640px]"
+      class="font-sans text-[16px] leading-[1.6] tracking-[-0.005em] text-text-on-deep-muted mt-6 max-w-[640px]"
     >
-      Тёплая атмосфера, материалы Luxio и E.Mi, стерилизация в сухожаровом шкафу. Прозрачный прайс без «по запросу».
+      Маникюр, педикюр, ресницы и брови — материалы Luxio и E.Mi, стерилизация в сухожаровом шкафу, одноразовые пилки. Никаких скрытых доплат на ресепшене.
     </p>
 
     {/* Табы — accessible tablist */}
@@ -164,10 +168,10 @@ const formatDuration = (min: number) => `${min} мин`;
           tabindex={idx === 0 ? 0 : -1}
           data-category={cat.id}
           class:list={[
-            'shrink-0 inline-flex h-11 items-center justify-center rounded-full px-5 text-[14px] font-semibold transition-all duration-200 ease-out border',
+            'shrink-0 inline-flex h-11 items-center justify-center rounded-xl px-5 text-[14px] font-semibold transition-all duration-200 ease-out border',
             idx === 0
-              ? 'bg-text-primary text-text-on-deep border-text-primary'
-              : 'bg-transparent text-text-secondary border-border hover:text-text-primary hover:border-border-strong',
+              ? 'bg-accent-rose text-text-on-accent border-accent-rose'
+              : 'bg-surface-deep-soft/40 text-text-on-deep-muted border-text-on-deep/15 hover:text-text-on-deep hover:border-text-on-deep/30',
           ]}
         >
           {cat.label}
@@ -186,91 +190,41 @@ const formatDuration = (min: number) => `${min} мин`;
           data-panel={cat.id}
         >
           {services[cat.id].length === 0 ? (
-            <p class="font-sans text-[16px] text-text-secondary">Скоро.</p>
+            <p class="font-sans text-[16px] text-text-on-deep-muted">Скоро.</p>
           ) : (
             <ul
-              class="grid grid-cols-1 gap-4 md:grid-cols-3 md:auto-rows-[minmax(220px,auto)] md:gap-5"
+              class="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5"
               role="list"
             >
               {services[cat.id].map((svc, i) => {
-                const isFeatured = i === 0;
-                const numLabel = `N°${String(i + 1).padStart(2, '0')}`;
+                const numLabel = `// ${String(i + 1).padStart(2, '0')}`;
                 return (
-                  <li
-                    class:list={[
-                      'group',
-                      isFeatured && 'md:col-span-2 md:row-span-2',
-                    ]}
-                  >
+                  <li class="group">
                     <a
                       href={`/uslugi/${svc.slug}/`}
-                      class:list={[
-                        'relative isolate flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-border bg-surface p-6 md:p-8 transition-all duration-300 ease-out hover:border-border-strong hover:shadow-[0_1px_2px_rgba(43,34,26,0.04),0_8px_24px_rgba(43,34,26,0.08)]',
-                        isFeatured && 'md:min-h-[460px]',
-                      ]}
+                      class="flex h-full flex-col rounded-2xl border border-text-on-deep/10 bg-surface-deep-soft/40 p-7 md:p-8 transition-all duration-300 ease-out hover:border-accent-rose/40 hover:bg-surface-deep-soft/60"
                     >
-                      {/* Watermark N°XX — Cormorant, низкая opacity, абсолютный фон */}
-                      <span
-                        class:list={[
-                          'pointer-events-none select-none absolute -z-10 font-serif italic font-medium leading-none tracking-[-0.02em] text-text-primary/[0.04] transition-all duration-500 ease-out group-hover:text-text-primary/[0.07]',
-                          isFeatured
-                            ? 'bottom-[-2rem] right-[-1rem] text-[clamp(11rem,22vw,20rem)]'
-                            : 'bottom-[-1rem] right-[-0.5rem] text-[clamp(6rem,12vw,10rem)]',
-                        ]}
-                        aria-hidden="true"
-                      >{numLabel}</span>
+                      <p class="font-mono text-[12px] tracking-[0.04em] text-text-on-deep-muted">
+                        {numLabel}
+                      </p>
 
-                      {/* Top row: индекс */}
-                      <div class="flex items-start justify-between">
-                        <span
-                          class="font-sans text-[11px] uppercase tracking-[0.18em] font-medium text-text-muted"
-                        >
-                          {numLabel}
-                        </span>
-                        <span
-                          class="font-sans text-[12px] text-text-muted tabular-nums"
-                          aria-label="Длительность"
-                        >
-                          {formatDuration(svc.durationMin)}
-                        </span>
-                      </div>
+                      <h3 class="mt-4 font-sans font-bold tracking-[-0.015em] text-text-on-deep text-[clamp(1.5rem,1.8vw+0.6rem,1.875rem)] leading-[1.15] transition-colors duration-200 group-hover:text-accent-rose">
+                        {svc.title}
+                      </h3>
+                      <p class="mt-3 font-sans text-[15px] leading-[1.55] text-text-on-deep-muted">
+                        {svc.description}
+                      </p>
 
-                      {/* Заголовок + описание */}
-                      <div class:list={['mt-8', isFeatured ? 'md:mt-16' : '']}>
-                        <h3
-                          class:list={[
-                            'font-serif font-medium tracking-[-0.015em] text-text-primary leading-[1.05]',
-                            isFeatured
-                              ? 'text-[clamp(2rem,3.5vw+0.5rem,3.25rem)]'
-                              : 'text-[clamp(1.5rem,2vw+0.6rem,2rem)]',
-                          ]}
-                        >
-                          {svc.title}
-                        </h3>
-                        <p
-                          class:list={[
-                            'mt-3 font-sans leading-[1.55] text-text-secondary',
-                            isFeatured ? 'text-[15px] max-w-[420px]' : 'text-[14px]',
-                          ]}
-                        >
-                          {svc.description}
-                        </p>
-                      </div>
-
-                      {/* Bottom: цена + стрелка */}
-                      <div class="mt-8 flex items-end justify-between gap-3">
-                        <span
-                          class:list={[
-                            'font-sans font-semibold text-text-primary',
-                            isFeatured ? 'text-[18px]' : 'text-[15px]',
-                          ]}
-                        >
-                          {formatPrice(svc.priceFrom)}
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-text-primary transition-all duration-200 ease-out group-hover:border-accent-rose group-hover:bg-accent-rose group-hover:text-text-on-accent group-hover:translate-x-1"
-                        >→</span>
+                      <div class="mt-auto pt-8">
+                        <div class="h-px w-full bg-text-on-deep/10 mb-5"></div>
+                        <div class="flex items-baseline justify-between gap-3">
+                          <span class="font-mono text-[11px] uppercase tracking-[0.04em] text-text-on-deep-muted">
+                            {formatDuration(svc.durationMin)}
+                          </span>
+                          <span class="font-mono text-[15px] font-medium text-accent-rose tabular-nums">
+                            {formatPrice(svc.priceFrom)}
+                          </span>
+                        </div>
                       </div>
                     </a>
                   </li>
@@ -282,12 +236,13 @@ const formatDuration = (min: number) => `${min} мин`;
       ))}
     </div>
 
-    <div class="mt-10 flex justify-center">
+    <div class="mt-12 flex justify-center">
       <a
         href="/uslugi/"
-        class="inline-flex h-11 items-center justify-center rounded-full border border-border-strong bg-transparent px-6 text-[14px] font-semibold text-text-primary transition-all duration-200 ease-out hover:bg-surface active:scale-[0.97]"
+        class="group inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-text-on-deep/20 bg-transparent px-6 text-[14px] font-semibold text-text-on-deep transition-all duration-200 ease-out hover:bg-surface-deep-soft active:scale-[0.97]"
       >
-        Все услуги
+        <span>Все услуги</span>
+        <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">→</span>
       </a>
     </div>
   </div>
@@ -306,11 +261,11 @@ const formatDuration = (min: number) => `${min} мин`;
       t.setAttribute('aria-selected', selected ? 'true' : 'false');
       t.setAttribute('tabindex', selected ? '0' : '-1');
       if (selected) {
-        t.classList.add('bg-text-primary', 'text-text-on-deep', 'border-text-primary');
-        t.classList.remove('bg-transparent', 'text-text-secondary', 'border-border');
+        t.classList.add('bg-accent-rose', 'text-text-on-accent', 'border-accent-rose');
+        t.classList.remove('bg-surface-deep-soft/40', 'text-text-on-deep-muted', 'border-text-on-deep/15');
       } else {
-        t.classList.remove('bg-text-primary', 'text-text-on-deep', 'border-text-primary');
-        t.classList.add('bg-transparent', 'text-text-secondary', 'border-border');
+        t.classList.remove('bg-accent-rose', 'text-text-on-accent', 'border-accent-rose');
+        t.classList.add('bg-surface-deep-soft/40', 'text-text-on-deep-muted', 'border-text-on-deep/15');
       }
     });
     panels.forEach((p) => {

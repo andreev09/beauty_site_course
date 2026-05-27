@@ -15,16 +15,16 @@ interface Item {
 }
 
 const items: Item[] = [
-  { icon: '★', iconClass: 'text-accent-terracotta', text: '5.0 на Яндекс · 240 отзывов' },
-  { icon: '✦', iconClass: 'text-accent-sage', text: 'Работаем с 2019 года' },
-  { icon: '◈', iconClass: 'text-accent-sage', text: 'Стерилизация в сухожаровом шкафу' },
-  { icon: '◇', iconClass: 'text-text-secondary', text: 'Материалы Luxio и E.Mi' },
-  { icon: '→', iconClass: 'text-accent-rose', text: 'Онлайн-запись за 30 секунд' },
+  { icon: '●', iconClass: 'text-accent-rose', text: '5.0 на Яндекс · 240 отзывов' },
+  { icon: '●', iconClass: 'text-accent-rose', text: 'Работаем с 2019 года' },
+  { icon: '●', iconClass: 'text-accent-rose', text: 'Стерилизация в сухожаровом шкафу' },
+  { icon: '●', iconClass: 'text-accent-rose', text: 'Материалы Luxio и E.Mi' },
+  { icon: '●', iconClass: 'text-accent-rose', text: 'Онлайн-запись за 30 секунд' },
 ];
 ---
 
 <section
-  class="bg-surface-warm border-y border-border-soft py-4 md:py-5 overflow-hidden"
+  class="bg-surface-deep-soft border-y border-text-on-deep/10 py-4 md:py-5 overflow-hidden"
   aria-label="Преимущества салона"
   data-marquee
   data-reveal
@@ -32,7 +32,7 @@ const items: Item[] = [
   <div class="marquee group relative flex w-full overflow-hidden" aria-hidden="false">
     <ul class="marquee__track flex shrink-0 items-center gap-x-10 pr-10 motion-safe:animate-marquee group-hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]" role="list">
       {items.map((item) => (
-        <li class="inline-flex items-center gap-2 font-sans text-[13px] leading-none font-medium text-text-primary whitespace-nowrap">
+        <li class="inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.02em] leading-none text-text-on-deep-muted whitespace-nowrap">
           {item.icon && <span class={item.iconClass} aria-hidden="true">{item.icon}</span>}
           <span>{item.text}</span>
         </li>
@@ -40,7 +40,7 @@ const items: Item[] = [
     </ul>
     <ul class="marquee__track flex shrink-0 items-center gap-x-10 pr-10 motion-safe:animate-marquee group-hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]" role="list" aria-hidden="true">
       {items.map((item) => (
-        <li class="inline-flex items-center gap-2 font-sans text-[13px] leading-none font-medium text-text-primary whitespace-nowrap">
+        <li class="inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.02em] leading-none text-text-on-deep-muted whitespace-nowrap">
           {item.icon && <span class={item.iconClass} aria-hidden="true">{item.icon}</span>}
           <span>{item.text}</span>
         </li>
