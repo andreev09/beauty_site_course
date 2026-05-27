@@ -1,0 +1,75 @@
+---
+/**
+ * Marquee — бегущая лента социального proof между Hero и ServicesGrid.
+ * Источник: docs/REDESIGN_PLAN.md (editorial direction), issue #123.
+ *
+ * Заметки:
+ * — Pure CSS marquee, без JS. Дублируем контент 2x для seamless loop,
+ *   второй элемент aria-hidden.
+ * — Pause on hover/focus. Respect prefers-reduced-motion: reduce.
+ */
+interface Item {
+  icon?: string;
+  iconClass?: string;
+  text: string;
+}
+
+const items: Item[] = [
+  { icon: '★', iconClass: 'text-accent-terracotta', text: '5.0 на Яндекс · 240 отзывов' },
+  { icon: '✦', iconClass: 'text-accent-sage', text: 'Работаем с 2019 года' },
+  { icon: '◈', iconClass: 'text-accent-sage', text: 'Стерилизация в сухожаровом шкафу' },
+  { icon: '◇', iconClass: 'text-text-secondary', text: 'Материалы Luxio и E.Mi' },
+  { icon: '→', iconClass: 'text-accent-rose', text: 'Онлайн-запись за 30 секунд' },
+];
+---
+
+<section
+  class="bg-surface-warm border-y border-border-soft py-4 md:py-5 overflow-hidden"
+  aria-label="Преимущества салона"
+  data-marquee
+  data-reveal
+>
+  <div class="marquee group relative flex w-full overflow-hidden" aria-hidden="false">
+    <ul class="marquee__track flex shrink-0 items-center gap-x-10 pr-10 motion-safe:animate-marquee group-hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]" role="list">
+      {items.map((item) => (
+        <li class="inline-flex items-center gap-2 font-sans text-[13px] leading-none font-medium text-text-primary whitespace-nowrap">
+          {item.icon && <span class={item.iconClass} aria-hidden="true">{item.icon}</span>}
+          <span>{item.text}</span>
+        </li>
+      ))}
+    </ul>
+    <ul class="marquee__track flex shrink-0 items-center gap-x-10 pr-10 motion-safe:animate-marquee group-hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]" role="list" aria-hidden="true">
+      {items.map((item) => (
+        <li class="inline-flex items-center gap-2 font-sans text-[13px] leading-none font-medium text-text-primary whitespace-nowrap">
+          {item.icon && <span class={item.iconClass} aria-hidden="true">{item.icon}</span>}
+          <span>{item.text}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-100%); }
+  }
+  .motion-safe\:animate-marquee {
+    animation: marquee 45s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .motion-safe\:animate-marquee {
+      animation: none;
+    }
+    .marquee__track:nth-of-type(2) {
+      display: none;
+    }
+    .marquee {
+      justify-content: center;
+    }
+    .marquee__track {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+</style>
