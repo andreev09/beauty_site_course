@@ -40,7 +40,13 @@ const {
     aria-hidden="true"
   ></div>
 
-  <div class="mx-auto w-full max-w-[1280px] px-6 md:px-10 lg:px-16 py-16 md:py-24">
+  <div class="relative mx-auto w-full max-w-[1280px] px-6 md:px-10 lg:px-16 py-16 md:py-24">
+    {/* Декоративный watermark — амперсанд в Cormorant, 8% opacity rose */}
+    <span
+      class="pointer-events-none select-none absolute -z-10 top-6 right-8 md:right-16 hidden md:block font-serif font-medium leading-none tracking-[-0.02em] text-[clamp(10rem,18vw,16rem)] text-accent-rose/[0.08]"
+      aria-hidden="true"
+    >&</span>
+
     <div class="max-w-[720px]">
       <p
         class="font-sans text-[12px] uppercase tracking-[0.02em] font-medium text-text-secondary"
@@ -61,14 +67,28 @@ const {
         {subtitle}
       </p>
 
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <span
-          class="inline-flex items-center rounded-full bg-surface px-4 py-2 text-[14px] font-medium text-text-primary border border-border"
-        >
-          <span class="text-text-secondary mr-2">Маникюр</span>
-          <span class="font-semibold">{priceFrom}</span>
-        </span>
-      </div>
+      {/* Trust-bar: рейтинг · опыт · материалы · цена */}
+      <ul
+        class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 font-sans text-[13px] leading-none font-medium text-text-secondary"
+        role="list"
+      >
+        <li class="inline-flex items-center gap-1.5">
+          <span class="text-accent-terracotta" aria-hidden="true">★</span>
+          <span>5.0 на Яндекс · 240 отзывов</span>
+        </li>
+        <li class="hidden sm:inline-block text-text-muted" aria-hidden="true">·</li>
+        <li>Работаем с 2019 года</li>
+        <li class="hidden sm:inline-block text-text-muted" aria-hidden="true">·</li>
+        <li class="hidden sm:list-item">Luxio · E.Mi</li>
+        <li class="basis-full sm:basis-auto sm:ml-2">
+          <span
+            class="inline-flex items-center gap-1.5 rounded-full bg-accent-rose-soft/60 px-3 py-1 text-text-primary"
+          >
+            <span class="text-text-secondary">Маникюр</span>
+            <span class="font-semibold">{priceFrom}</span>
+          </span>
+        </li>
+      </ul>
 
       <div class="mt-8 flex flex-wrap gap-3">
         <a
