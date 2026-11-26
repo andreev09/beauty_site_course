@@ -35,7 +35,7 @@
 | Изображения       | **astro:assets** / `<Image />`   | Оптимизация, lazy-loading, современные форматы (AVIF/WebP)             |
 | Шрифты            | **@fontsource** или self-host    | Без обращения к Google Fonts, лучше для приватности и LCP              |
 | Иконки            | **astro-icon**                   | Локальные SVG, без сторонних запросов                                  |
-| Хостинг           | **Cloudflare Pages** (или Vercel) | Бесплатный, быстрый CDN, авто-деплой из GitHub                         |
+| Хостинг           | **Vercel** (Cloudflare Pages — fallback) | Авто-деплой из GitHub, preview-URL на каждый PR, нативная поддержка Astro, быстрый Edge-CDN |
 | Репозиторий       | **GitHub**                       | Источник правды, Claude Code работает напрямую                         |
 | Аналитика         | **Plausible / Umami**            | Privacy-friendly, без cookies-баннеров                                 |
 
@@ -48,9 +48,18 @@ Next.js хорош для приложений с авторизацией, API 
 - Поисковые краулеры получают полностью отрендеренный HTML без зависимости от JS
 - Content Collections нативно подходят под каталоги услуг и портфолио
 
-### Почему Cloudflare Pages, а не Railway
+### Почему Vercel, а не Cloudflare Pages / Railway
 
-Railway — это PaaS для приложений с серверной частью и БД. Для статического сайта это переплата по сложности и цене. Cloudflare Pages даёт бесплатный CDN с самой широкой географией присутствия и автодеплой из GitHub.
+Railway — это PaaS для приложений с серверной частью и БД. Для статического сайта это переплата по сложности и цене.
+
+Vercel выбран как основной хостинг по следующим причинам:
+- **Нативная поддержка Astro** — Astro документация и шаблоны изначально оптимизированы под Vercel-адаптер.
+- **Preview deployments на каждый PR** — каждый pull request получает уникальный URL, что критично для проверки верстки перед merge.
+- **Простота настройки кастомного домена и TLS** — DNS+сертификат через UI без танцев с Cloudflare DNS.
+- **Image Optimization API** (опционально для динамической оптимизации).
+- **Серверные функции** (Edge Functions) — задел на случай если в будущем потребуется form-handler или API-роут.
+
+Cloudflare Pages остаётся резервным вариантом — если потребуется бесплатный безлимитный трафик или специфика Cloudflare Workers.
 
 ---
 
@@ -378,7 +387,7 @@ seo:
 - Шрифты self-hosted с `font-display: swap` и `preload` для основного начертания
 - Минимум JS — только островки (Astro Islands) там, где нужна интерактивность (галерея, переключатель языка)
 - Preconnect / dns-prefetch для домена iframe-записи
-- Кэширование статики через заголовки Cloudflare Pages (`Cache-Control: public, max-age=31536000, immutable` для хешированных ассетов)
+- Кэширование статики через заголовки Vercel (`Cache-Control: public, max-age=31536000, immutable` для хешированных ассетов; настраивается в `vercel.json`)
 - Цели по Core Web Vitals: LCP < 2.5s, CLS < 0.1, INP < 200ms
 
 ---
@@ -395,10 +404,11 @@ seo:
 ### Деплой
 
 - Репозиторий на GitHub
-- Cloudflare Pages подключён к репо
-- Push в `main` → автосборка → деплой за 30–60 секунд
-- Pull requests получают preview-URL автоматически
-- Кастомный домен подключается в настройках Pages, TLS-сертификат бесплатный
+- Vercel-проект подключён к репо через GitHub App
+- Push в `main` → автосборка → продакшен деплой за 30–60 секунд
+- Каждый Pull Request получает уникальный preview-URL автоматически
+- Кастомный домен подключается в `Project → Domains`, TLS-сертификат выпускается Vercel автоматически (Let's Encrypt)
+- Конфигурация в `vercel.json` (опционально) — заголовки кэша, редиректы, rewrites
 
 ### Переменные окружения
 
@@ -410,7 +420,7 @@ PUBLIC_BOOKING_IFRAME_URL=https://widget.example.com/...
 PUBLIC_PLAUSIBLE_DOMAIN=salon.example.com
 ```
 
-В Cloudflare Pages эти же переменные задаются в UI.
+В Vercel эти же переменные задаются в `Project → Settings → Environment Variables` с разделением по окружениям (Production / Preview / Development).
 
 ---
 
@@ -430,7 +440,7 @@ PUBLIC_PLAUSIBLE_DOMAIN=salon.example.com
 | Поменять цветовую схему         | Меняет токены в `tailwind.config.mjs`                             |
 | Добавить новый язык             | Добавляет локаль в `astro.config.mjs`, создаёт словарь в `src/i18n/ui.ts`, дублирует контент |
 
-Каждое изменение — отдельный коммит. Cloudflare Pages пересобирает сайт автоматически.
+Каждое изменение — отдельный коммит. Vercel пересобирает сайт автоматически (продакшен из `main`, preview из PR).
 
 ---
 
